@@ -13,6 +13,7 @@ final readonly class RatingHandler implements CalculateAverageRating, CountRatin
     {
         if (count($videoGame->getReviews()) === 0) {
             $videoGame->setAverageRating(null);
+
             return;
         }
 

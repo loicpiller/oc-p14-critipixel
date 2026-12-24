@@ -1,0 +1,14 @@
+parameters:
+    level: 9
+    paths:
+        - config/
+        - migrations/
+        - phpstan/
+        - public/
+        - src/
+        - tests/
+    symfony:
+        containerXmlPath: var/cache/dev/App_KernelDevDebugContainer.xml
+        consoleApplicationLoader: phpstan/console.php
+    doctrine:
+        objectManagerLoader: phpstan/doctrine.php

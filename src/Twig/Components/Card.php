@@ -8,5 +8,5 @@ use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 #[AsTwigComponent]
 final class Card
 {
-    public VideoGame $video_game;
+    public VideoGame $videoGame;
 }

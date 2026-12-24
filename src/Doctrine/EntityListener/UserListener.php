@@ -6,6 +6,7 @@ namespace App\Doctrine\EntityListener;
 
 use App\Model\Entity\User;
 use Doctrine\ORM\Mapping\PrePersist;
+use LogicException;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 final readonly class UserListener
@@ -17,11 +18,12 @@ final readonly class UserListener
     #[PrePersist]
     public function hashPassword(User $user): void
     {
-        $user->setPassword(
-            $this->passwordHasher->hashPassword(
-                $user,
-                $user->getPlainPassword()
-            )
-        );
+        $plainPassword = $user->getPlainPassword();
+
+        if (null === $plainPassword) {
+            throw new LogicException('A plain password is required to create a user.');
+        }
+
+        $user->setPassword($this->passwordHasher->hashPassword($user, $plainPassword));
     }
 }

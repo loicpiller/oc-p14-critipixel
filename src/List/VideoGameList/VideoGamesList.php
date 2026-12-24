@@ -23,7 +23,7 @@ use Traversable;
 final class VideoGamesList implements Countable, IteratorAggregate
 {
     private FormView $form;
-    
+
     private Filter $filter;
 
     /**
@@ -33,6 +33,9 @@ final class VideoGamesList implements Countable, IteratorAggregate
 
     private string $route;
 
+    /**
+     * @var array<mixed>
+     */
     private array $routeParameters;
 
     public function __construct(
@@ -48,22 +51,18 @@ final class VideoGamesList implements Countable, IteratorAggregate
         return $this->form;
     }
 
-      public function handleRequest(Request $request): self
+    public function handleRequest(Request $request): self
     {
         $this->filter = new Filter();
 
-        $this->route = $request->attributes->get('_route');
+        $this->route = $request->attributes->getString('_route');
         $this->routeParameters = $request->query->all();
 
         $this->form = $this->formFactory
-            ->create(
-                FilterType::class,
-                $this->filter,
-                [
-                    'method' => Request::METHOD_GET,
-                    'csrf_protection' => false,
-                ]
-            )
+            ->create(FilterType::class, $this->filter, [
+                'method' => Request::METHOD_GET,
+                'csrf_protection' => false,
+            ])
             ->handleRequest($request)
             ->createView();
 

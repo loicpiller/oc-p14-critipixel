@@ -12,6 +12,9 @@ use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
+/**
+ * @extends AbstractType<Review>
+ */
 final class ReviewType extends AbstractType
 {
     public function configureOptions(OptionsResolver $resolver): void
@@ -30,14 +33,14 @@ final class ReviewType extends AbstractType
                     '3' => 3,
                     '4' => 4,
                     '5' => 5,
-                ]
+                ],
             ])
             ->add('comment', TextareaType::class, [
                 'label' => 'Commentaire',
                 'required' => false,
                 'attr' => [
                     'placeholder' => 'Commentaire',
-                ]
+                ],
             ]);
     }
 }
