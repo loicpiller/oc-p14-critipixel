@@ -45,7 +45,7 @@ final class VideoGameRepository extends ServiceEntityRepository
                         $queryBuilder->expr()->like('vg.test', ':search'),
                     )
                 )
-                ->setParameter('search', '%' . $filter->getSearch() . '%');
+                ->setParameter('search', '%'.$filter->getSearch().'%');
         }
 
         if ([] !== $filter->getTags()) {
@@ -64,6 +64,9 @@ final class VideoGameRepository extends ServiceEntityRepository
                 ->setParameter('tagCount', count($filter->getTags()));
         }
 
-        return new Paginator($queryBuilder, fetchJoinCollection: true);
+        /** @var Paginator<VideoGame> $paginator */
+        $paginator = new Paginator($queryBuilder, fetchJoinCollection: true);
+
+        return $paginator;
     }
 }

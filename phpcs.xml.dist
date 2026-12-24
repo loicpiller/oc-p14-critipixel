@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/squizlabs/php_codesniffer/phpcs.xsd"
+         name="CritiPixel">
+    <arg name="basepath" value="."/>
+    <arg name="cache" value="var/cache/.phpcs.cache"/>
+    <arg name="colors"/>
+    <arg name="extensions" value="php"/>
+    <arg value="p"/>
+
+    <rule ref="Symfony">
+        <exclude name="Symfony.Commenting.ClassComment.Missing"/>
+        <exclude name="Symfony.Commenting.FunctionComment.Missing"/>
+        <exclude name="Symfony.Commenting.FunctionComment.MissingParamTag"/>
+        <exclude name="Symfony.Commenting.FunctionComment.MissingReturn"/>
+        <exclude name="Symfony.Commenting.FunctionComment.ParamNameNoMatch"/>
+        <exclude name="Symfony.Commenting.License"/>
+        <exclude name="Symfony.Functions.Arguments.Invalid"/>
+        <exclude name="Generic.NamingConventions.AbstractClassNamePrefix"/>
+        <exclude name="Generic.NamingConventions.InterfaceNameSuffix"/>
+    </rule>
+    <rule ref="Squiz.Functions.GlobalFunction">
+        <exclude-pattern>config/helpers.php</exclude-pattern>
+    </rule>
+
+    <file>config/</file>
+    <file>migrations/</file>
+    <file>phpstan/</file>
+    <file>public/</file>
+    <file>src/</file>
+    <file>tests/</file>
+</ruleset>

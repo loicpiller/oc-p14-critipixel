@@ -25,17 +25,25 @@ final class Filter
     public function setSearch(?string $search): Filter
     {
         $this->search = $search;
+
         return $this;
     }
 
+    /**
+     * @return Tag[]
+     */
     public function getTags(): array
     {
         return $this->tags;
     }
 
+    /**
+     * @param Tag[] $tags
+     */
     public function setTags(array $tags): Filter
     {
         $this->tags = $tags;
+
         return $this;
     }
 }

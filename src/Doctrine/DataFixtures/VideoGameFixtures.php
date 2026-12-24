@@ -34,20 +34,23 @@ final class VideoGameFixtures extends Fixture implements DependentFixtureInterfa
 
     public function load(ObjectManager $manager): void
     {
-        $videoGames = array_fill_callback(0, 50, fn (int $index): VideoGame => (new VideoGame)
-            ->setTitle(sprintf('Jeu vidéo %d', $index))
-            ->setDescription($this->faker->paragraphs(10, true))
-            ->setReleaseDate(new DateTimeImmutable())
-            ->setTest($this->faker->paragraphs(6, true))
-            ->setRating(($index % 5) + 1)
-            ->setImageName(sprintf('video_game_%d.png', $index))
-            ->setImageSize(2_098_872)
+        $videoGames = array_fill_callback(
+            0,
+            50,
+            fn (int $index): VideoGame => (new VideoGame())
+                ->setTitle(sprintf('Jeu vidéo %d', $index))
+                ->setDescription(implode("\n\n", (array) $this->faker->paragraphs(10)))
+                ->setReleaseDate(new DateTimeImmutable())
+                ->setTest(implode("\n\n", (array) $this->faker->paragraphs(6)))
+                ->setRating(($index % 5) + 1)
+                ->setImageName(sprintf('video_game_%d.png', $index))
+                ->setImageSize(2_098_872)
         );
 
         foreach ($videoGames as $index => $videoGame) {
             foreach (self::TAG_COMBINATIONS[$index % count(self::TAG_COMBINATIONS)] as $tagName) {
                 $videoGame->getTags()->add(
-                    $this->getReference(TagFixtures::REFERENCE_PREFIX . $tagName, Tag::class)
+                    $this->getReference(TagFixtures::REFERENCE_PREFIX.$tagName, Tag::class)
                 );
             }
         }
