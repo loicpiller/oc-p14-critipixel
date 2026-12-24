@@ -107,6 +107,23 @@ Ils ne nécessitent ni base de données ni fixtures :
 symfony php bin/phpunit tests/Unit
 ```
 
+### Qualité du code
+
+#### PHPStan
+Analyse statique au niveau 9, avec les extensions Symfony, Doctrine et PHPUnit :
+```bash
+composer phpstan
+```
+
+*Note : PHPStan lit le conteneur compilé de l'environnement `dev`. S'il est absent ou périmé, le régénérer avec `symfony console cache:warmup`.*
+
+#### PHP_CodeSniffer
+Vérification du standard de code Symfony, puis correction automatique :
+```bash
+composer phpcs
+composer phpcbf
+```
+
 ### Serveur web
 ```bash
 symfony serve
