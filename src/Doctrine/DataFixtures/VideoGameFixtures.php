@@ -2,10 +2,8 @@
 
 namespace App\Doctrine\DataFixtures;
 
-use App\Model\Entity\User;
+use App\Model\Entity\Tag;
 use App\Model\Entity\VideoGame;
-use App\Rating\CalculateAverageRating;
-use App\Rating\CountRatingsPerValue;
 use DateTimeImmutable;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
@@ -16,17 +14,26 @@ use function array_fill_callback;
 
 final class VideoGameFixtures extends Fixture implements DependentFixtureInterface
 {
+    private const TAG_COMBINATIONS = [
+        [],
+        ['Action', 'Aventure'],
+        ['RPG', 'Aventure', 'Solo'],
+        ['FPS', 'Action', 'Multijoueur'],
+        ['Stratégie'],
+        ['Sport', 'Multijoueur'],
+        ['Plateforme', 'Indépendant'],
+        ['Horreur', 'Aventure', 'Solo'],
+        ['Action', 'RPG', 'Aventure', 'Monde ouvert', 'Multijoueur', 'Coopération'],
+        ['Course', 'Multijoueur'],
+    ];
+
     public function __construct(
-        private readonly Generator $faker,
-        private readonly CalculateAverageRating $calculateAverageRating,
-        private readonly CountRatingsPerValue $countRatingsPerValue
+        private readonly Generator $faker
     ) {
     }
 
     public function load(ObjectManager $manager): void
     {
-        $users = $manager->getRepository(User::class)->findAll();
-
         $videoGames = array_fill_callback(0, 50, fn (int $index): VideoGame => (new VideoGame)
             ->setTitle(sprintf('Jeu vidéo %d', $index))
             ->setDescription($this->faker->paragraphs(10, true))
@@ -37,18 +44,21 @@ final class VideoGameFixtures extends Fixture implements DependentFixtureInterfa
             ->setImageSize(2_098_872)
         );
 
-        // TODO : Ajouter les tags aux vidéos
+        foreach ($videoGames as $index => $videoGame) {
+            foreach (self::TAG_COMBINATIONS[$index % count(self::TAG_COMBINATIONS)] as $tagName) {
+                $videoGame->getTags()->add(
+                    $this->getReference(TagFixtures::REFERENCE_PREFIX . $tagName, Tag::class)
+                );
+            }
+        }
 
         array_walk($videoGames, [$manager, 'persist']);
 
         $manager->flush();
-
-        // TODO : Ajouter des reviews aux vidéos
-
     }
 
     public function getDependencies(): array
     {
-        return [UserFixtures::class];
+        return [TagFixtures::class];
     }
 }
