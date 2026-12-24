@@ -14,6 +14,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\ValueResolver;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
@@ -39,8 +40,15 @@ final class VideoGameController extends AbstractController
 
         $form = $this->createForm(ReviewType::class, $review)->handleRequest($request);
 
-        if ($form->isSubmitted() && $form->isValid()) {
+        if ($form->isSubmitted()) {
+            if (null === $this->getUser()) {
+                throw new HttpException(Response::HTTP_UNAUTHORIZED);
+            }
+
             $this->denyAccessUnlessGranted('review', $videoGame);
+        }
+
+        if ($form->isSubmitted() && $form->isValid()) {
             $review->setVideoGame($videoGame);
             $review->setUser($this->getUser());
             $entityManager->persist($review);
