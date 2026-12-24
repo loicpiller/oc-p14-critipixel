@@ -94,7 +94,12 @@ symfony console sass:build
 symfony php bin/phpunit
 ```
 
-*Note : Penser à charger les fixtures avant chaque éxécution des tests.*
+*Note : Charger les fixtures dans l'environnement de test avant la première exécution, puis après chaque modification des fixtures ou des migrations :*
+```bash
+composer db-test
+```
+
+DamaDoctrineTestBundle annule les écritures en base après chaque test, il est donc inutile de recharger les fixtures entre deux exécutions.
 
 #### Tests unitaires
 Ils ne nécessitent ni base de données ni fixtures :
