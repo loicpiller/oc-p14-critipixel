@@ -124,6 +124,11 @@ composer phpcs
 composer phpcbf
 ```
 
+### Intégration continue
+Le workflow GitHub Actions `.github/workflows/ci.yml` s'exécute à chaque push sur `main` ou `develop` et sur chaque pull request :
+* **Quality** : PHP_CodeSniffer et PHPStan
+* **Tests** : PHPUnit, avec une base de données PostgreSQL et les fixtures de test
+
 ### Serveur web
 ```bash
 symfony serve
