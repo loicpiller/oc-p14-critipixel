@@ -96,6 +96,12 @@ symfony php bin/phpunit
 
 *Note : Penser à charger les fixtures avant chaque éxécution des tests.*
 
+#### Tests unitaires
+Ils ne nécessitent ni base de données ni fixtures :
+```bash
+symfony php bin/phpunit tests/Unit
+```
+
 ### Serveur web
 ```bash
 symfony serve
