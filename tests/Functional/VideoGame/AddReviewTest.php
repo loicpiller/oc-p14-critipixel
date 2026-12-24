@@ -14,6 +14,7 @@ final class AddReviewTest extends FunctionalTestCase
 {
     private const USER_EMAIL = 'user+0@email.com';
     private const UNRATED_GAME = 'jeu-video-49';
+    private const GAME_RATED_THREE_ONCE = 'jeu-video-1';
     private const GAME_REVIEWED_BY_EVERYONE = 'jeu-video-5';
     private const FORM = 'form[name="review"]';
 
@@ -41,6 +42,19 @@ final class AddReviewTest extends FunctionalTestCase
         yield 'rating and comment' => [4, 'Très bon jeu', 'Très bon jeu'];
         yield 'rating only' => [1, '', null];
         yield 'comment of maximum length' => [5, str_repeat('a', 1000), str_repeat('a', 1000)];
+    }
+
+    public function testShouldUpdateVideoGameStatistics(): void
+    {
+        $this->login(self::USER_EMAIL);
+        $this->submitReview('5', '', self::GAME_RATED_THREE_ONCE);
+
+        self::assertResponseRedirects('/'.self::GAME_RATED_THREE_ONCE);
+
+        $videoGame = $this->findVideoGame(self::GAME_RATED_THREE_ONCE);
+        self::assertSame(4, $videoGame->getAverageRating());
+        self::assertSame(1, $videoGame->getNumberOfRatingsPerValue()->getNumberOfThree());
+        self::assertSame(1, $videoGame->getNumberOfRatingsPerValue()->getNumberOfFive());
     }
 
     #[DataProvider('provideInvalidReviews')]
@@ -90,9 +104,9 @@ final class AddReviewTest extends FunctionalTestCase
         self::assertCount($reviewCount, $this->findReviews(self::GAME_REVIEWED_BY_EVERYONE));
     }
 
-    private function submitReview(string $rating, string $comment): void
+    private function submitReview(string $rating, string $comment, string $slug = self::UNRATED_GAME): void
     {
-        $form = $this->get('/'.self::UNRATED_GAME)->selectButton('Poster')->form();
+        $form = $this->get('/'.$slug)->selectButton('Poster')->form();
         $form->disableValidation();
 
         $this->client->submit($form, [
@@ -113,9 +127,13 @@ final class AddReviewTest extends FunctionalTestCase
      */
     private function findReviews(string $slug): array
     {
-        $entityManager = $this->getEntityManager();
-        $videoGame = $entityManager->getRepository(VideoGame::class)->findOneBy(['slug' => $slug]);
+        return $this->getEntityManager()->getRepository(Review::class)->findBy([
+            'videoGame' => $this->findVideoGame($slug),
+        ]);
+    }
 
-        return $entityManager->getRepository(Review::class)->findBy(['videoGame' => $videoGame]);
+    private function findVideoGame(string $slug): VideoGame
+    {
+        return $this->getEntityManager()->getRepository(VideoGame::class)->findOneBy(['slug' => $slug]);
     }
 }
