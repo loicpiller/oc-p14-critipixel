@@ -37,6 +37,9 @@ final class AddReviewTest extends FunctionalTestCase
         self::assertSelectorNotExists(self::FORM);
     }
 
+    /**
+     * @return iterable<string, array{int, string, ?string}>
+     */
     public static function provideValidReviews(): iterable
     {
         yield 'rating and comment' => [4, 'Très bon jeu', 'Très bon jeu'];
@@ -69,6 +72,9 @@ final class AddReviewTest extends FunctionalTestCase
         self::assertCount(0, $this->findReviews(self::UNRATED_GAME));
     }
 
+    /**
+     * @return iterable<string, array{string, string, string}>
+     */
     public static function provideInvalidReviews(): iterable
     {
         yield 'missing rating' => ['', 'Très bon jeu', 'rating'];
@@ -134,6 +140,9 @@ final class AddReviewTest extends FunctionalTestCase
 
     private function findVideoGame(string $slug): VideoGame
     {
-        return $this->getEntityManager()->getRepository(VideoGame::class)->findOneBy(['slug' => $slug]);
+        $videoGame = $this->getEntityManager()->getRepository(VideoGame::class)->findOneBy(['slug' => $slug]);
+        self::assertNotNull($videoGame);
+
+        return $videoGame;
     }
 }

@@ -8,6 +8,7 @@ use App\Form\ReviewType;
 use App\List\ListFactory;
 use App\List\VideoGameList\Pagination;
 use App\Model\Entity\Review;
+use App\Model\Entity\User;
 use App\Model\Entity\VideoGame;
 use App\Rating\CalculateAverageRating;
 use App\Rating\CountRatingsPerValue;
@@ -48,22 +49,24 @@ final class VideoGameController extends AbstractController
         $form = $this->createForm(ReviewType::class, $review)->handleRequest($request);
 
         if ($form->isSubmitted()) {
-            if (null === $this->getUser()) {
+            $user = $this->getUser();
+
+            if (!$user instanceof User) {
                 throw new HttpException(Response::HTTP_UNAUTHORIZED);
             }
 
             $this->denyAccessUnlessGranted('review', $videoGame);
-        }
 
-        if ($form->isSubmitted() && $form->isValid()) {
-            $review->setVideoGame($videoGame);
-            $review->setUser($this->getUser());
-            $videoGame->getReviews()->add($review);
-            $calculateAverageRating->calculateAverage($videoGame);
-            $countRatingsPerValue->countRatingsPerValue($videoGame);
-            $entityManager->persist($review);
-            $entityManager->flush();
-            return $this->redirectToRoute('video_games_show', ['slug' => $videoGame->getSlug()]);
+            if ($form->isValid()) {
+                $review->setVideoGame($videoGame);
+                $review->setUser($user);
+                $videoGame->getReviews()->add($review);
+                $calculateAverageRating->calculateAverage($videoGame);
+                $countRatingsPerValue->countRatingsPerValue($videoGame);
+                $entityManager->persist($review);
+                $entityManager->flush();
+                return $this->redirectToRoute('video_games_show', ['slug' => $videoGame->getSlug()]);
+            }
         }
 
         return $this->render('views/video_games/show.html.twig', ['video_game' => $videoGame, 'form' => $form]);

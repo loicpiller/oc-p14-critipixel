@@ -33,6 +33,9 @@ final class VideoGamesList implements Countable, IteratorAggregate
 
     private string $route;
 
+    /**
+     * @var array<mixed>
+     */
     private array $routeParameters;
 
     public function __construct(
@@ -52,7 +55,7 @@ final class VideoGamesList implements Countable, IteratorAggregate
     {
         $this->filter = new Filter();
 
-        $this->route = $request->attributes->get('_route');
+        $this->route = $request->attributes->getString('_route');
         $this->routeParameters = $request->query->all();
 
         $this->form = $this->formFactory
