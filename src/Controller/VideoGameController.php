@@ -9,6 +9,8 @@ use App\List\ListFactory;
 use App\List\VideoGameList\Pagination;
 use App\Model\Entity\Review;
 use App\Model\Entity\VideoGame;
+use App\Rating\CalculateAverageRating;
+use App\Rating\CountRatingsPerValue;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -34,8 +36,13 @@ final class VideoGameController extends AbstractController
     }
 
     #[Route('{slug}', name: 'show', methods: [Request::METHOD_GET, Request::METHOD_POST])]
-    public function show(VideoGame $videoGame, EntityManagerInterface $entityManager, Request $request): Response
-    {
+    public function show(
+        VideoGame $videoGame,
+        EntityManagerInterface $entityManager,
+        Request $request,
+        CalculateAverageRating $calculateAverageRating,
+        CountRatingsPerValue $countRatingsPerValue,
+    ): Response {
         $review = new Review();
 
         $form = $this->createForm(ReviewType::class, $review)->handleRequest($request);
@@ -51,6 +58,9 @@ final class VideoGameController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $review->setVideoGame($videoGame);
             $review->setUser($this->getUser());
+            $videoGame->getReviews()->add($review);
+            $calculateAverageRating->calculateAverage($videoGame);
+            $countRatingsPerValue->countRatingsPerValue($videoGame);
             $entityManager->persist($review);
             $entityManager->flush();
             return $this->redirectToRoute('video_games_show', ['slug' => $videoGame->getSlug()]);
