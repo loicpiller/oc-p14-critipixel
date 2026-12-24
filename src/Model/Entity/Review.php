@@ -11,6 +11,8 @@ use Doctrine\ORM\Mapping\GeneratedValue;
 use Doctrine\ORM\Mapping\Id;
 use Doctrine\ORM\Mapping\JoinColumn;
 use Doctrine\ORM\Mapping\ManyToOne;
+use Symfony\Component\Validator\Constraints\Length;
+use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\Range;
 
 #[Entity]
@@ -29,10 +31,12 @@ class Review
     #[JoinColumn(nullable: false)]
     private User $user;
 
+    #[NotBlank]
     #[Range(min: 1, max: 5)]
     #[Column]
     private int $rating;
 
+    #[Length(max: 1000)]
     #[Column(type: Types::TEXT, nullable: true)]
     private ?string $comment = null;
 
