@@ -19,8 +19,26 @@ composer install
 ### Docker (optionnel)
 Si vous souhaitez utiliser Docker Compose, il vous suffit de lancer la commande suivante :
 ```bash
-docker compose up -d
+docker compose up -d --build
 ```
+
+Le conteneur `php` fournit PHP, Composer et le binaire Symfony. Aucune installation locale de PHP n'est nécessaire :
+```bash
+docker compose exec php composer install
+docker compose restart php
+```
+
+Les autres commandes de ce fichier s'exécutent en les préfixant par `docker compose exec php`. Exemple :
+```bash
+docker compose exec php symfony console doctrine:fixtures:load -n --purge-with-truncate
+```
+
+Pour les tests, utiliser `php` directement, car `symfony php` force l'environnement `dev` quand le serveur tourne :
+```bash
+docker compose exec php php bin/phpunit
+```
+
+Le site est accessible sur http://localhost:8000, sans lancer `symfony serve`.
 
 ## Configuration
 
