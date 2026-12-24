@@ -110,6 +110,7 @@ class VideoGame
     public function setTitle(string $title): VideoGame
     {
         $this->title = $title;
+
         return $this;
     }
 
@@ -135,6 +136,7 @@ class VideoGame
     public function setImageName(?string $imageName): VideoGame
     {
         $this->imageName = $imageName;
+
         return $this;
     }
 
@@ -146,6 +148,7 @@ class VideoGame
     public function setImageSize(?int $imageSize): VideoGame
     {
         $this->imageSize = $imageSize;
+
         return $this;
     }
 
@@ -162,6 +165,7 @@ class VideoGame
     public function setDescription(string $description): VideoGame
     {
         $this->description = $description;
+
         return $this;
     }
 
@@ -173,6 +177,7 @@ class VideoGame
     public function setReleaseDate(DateTimeImmutable $releaseDate): VideoGame
     {
         $this->releaseDate = $releaseDate;
+
         return $this;
     }
 
@@ -184,6 +189,7 @@ class VideoGame
     public function setTest(?string $test): VideoGame
     {
         $this->test = $test;
+
         return $this;
     }
 
@@ -195,6 +201,7 @@ class VideoGame
     public function setRating(?int $rating): VideoGame
     {
         $this->rating = $rating;
+
         return $this;
     }
 
@@ -206,6 +213,7 @@ class VideoGame
     public function setAverageRating(?int $averageRating): VideoGame
     {
         $this->averageRating = $averageRating;
+
         return $this;
     }
 

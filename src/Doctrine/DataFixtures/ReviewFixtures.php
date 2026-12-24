@@ -67,7 +67,7 @@ final class ReviewFixtures extends Fixture implements DependentFixtureInterface
 
         foreach ($videoGames as $gameIndex => $videoGame) {
             foreach ($profiles[$gameIndex % count($profiles)] as $ratingIndex => $rating) {
-                $review = (new Review)
+                $review = (new Review())
                     ->setVideoGame($videoGame)
                     ->setUser($users[($gameIndex + $ratingIndex) % count($users)])
                     ->setRating($rating)

@@ -33,10 +33,10 @@ final class TagFixtures extends Fixture
     public function load(ObjectManager $manager): void
     {
         foreach (self::NAMES as $name) {
-            $tag = (new Tag)->setName($name);
+            $tag = (new Tag())->setName($name);
 
             $manager->persist($tag);
-            $this->addReference(self::REFERENCE_PREFIX . $name, $tag);
+            $this->addReference(self::REFERENCE_PREFIX.$name, $tag);
         }
 
         $manager->flush();

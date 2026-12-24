@@ -15,6 +15,7 @@ final class Progress
     public function getPercent(): int
     {
         $nbOfReviews = count($this->videoGame->getReviews());
+
         return $nbOfReviews === 0 ? 0 : (int) round(($this->number / $nbOfReviews) * 100);
     }
 }

@@ -65,6 +65,7 @@ final class VideoGameController extends AbstractController
                 $countRatingsPerValue->countRatingsPerValue($videoGame);
                 $entityManager->persist($review);
                 $entityManager->flush();
+
                 return $this->redirectToRoute('video_games_show', ['slug' => $videoGame->getSlug()]);
             }
         }

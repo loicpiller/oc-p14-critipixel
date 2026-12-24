@@ -32,7 +32,7 @@ final class FilterTest extends FunctionalTestCase
 
     /**
      * @param string[] $tags
-     * @param int[] $expectedLastDigits
+     * @param int[]    $expectedLastDigits
      */
     #[DataProvider('provideTags')]
     public function testShouldFilterVideoGamesByTags(array $tags, array $expectedLastDigits): void
